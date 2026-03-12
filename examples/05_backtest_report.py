@@ -3,6 +3,10 @@
 import os
 import sys
 
+# 设置代理
+os.environ['HTTP_PROXY'] = 'http://127.0.0.1:14076'
+os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:14076'
+
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
@@ -11,7 +15,6 @@ from deltafq.data import DataFetcher
 from deltafq.indicators import TechnicalIndicators
 from deltafq.strategy import SignalGenerator
 from deltafq.backtest import BacktestEngine, PerformanceReporter
-from deltafq.charts import PerformanceChart
 
 
 def main() -> None:
@@ -23,7 +26,7 @@ def main() -> None:
 
     symbol = "AAPL"
     start_date = "2024-01-01"
-    end_date = "2024-06-30"
+    end_date = "2025-06-30"
 
     data = fetcher.fetch_data(symbol=symbol, start_date=start_date, end_date=end_date, clean=True)
     boll = indicators.boll(data["Close"], period=20, std_dev=2, method="population")
@@ -35,9 +38,10 @@ def main() -> None:
         price_series=data["Close"],
         strategy_name="BOLL",
     )
-    
+
     print("Performance Summary:")
-    reporter.print_summary(symbol=symbol, trades_df=trades_df, values_df=values_df, title="Performance Summary", language="zh")
+    reporter.print_summary(symbol=symbol, trades_df=trades_df, values_df=values_df, title="Performance Summary",
+                           language="zh")
 
 
 if __name__ == "__main__":

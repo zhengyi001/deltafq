@@ -6,6 +6,10 @@ from typing import Any
 
 import pandas as pd
 
+# 设置代理
+os.environ['HTTP_PROXY'] = 'http://127.0.0.1:14076'
+os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:14076'
+
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)

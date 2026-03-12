@@ -2,8 +2,12 @@
 Minimal example: fetch Yahoo Finance data with the local DataFetcher.
 """
 
-import sys
 import os
+import sys
+
+# 设置代理
+os.environ['HTTP_PROXY'] = 'http://127.0.0.1:14076'
+os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:14076'
 
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if str(project_root) not in sys.path:
@@ -13,11 +17,10 @@ from deltafq.data import DataFetcher
 
 
 def main() -> None:
-    fetcher = DataFetcher() # default source="yahoo"
+    fetcher = DataFetcher()  # default source="yahoo"
     data = fetcher.fetch_data(symbol="AAPL", start_date="2024-01-01", end_date="2024-01-10")
     print(data.head())
 
 
 if __name__ == "__main__":
     main()
-

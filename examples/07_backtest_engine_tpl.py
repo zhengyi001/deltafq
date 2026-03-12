@@ -6,6 +6,10 @@ from typing import Any
 
 import pandas as pd
 
+# 设置代理
+os.environ['HTTP_PROXY'] = 'http://127.0.0.1:14076'
+os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:14076'
+
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
@@ -37,7 +41,7 @@ class SimpleMAStrategy(BaseStrategy):
 def main() -> None:
     # initialize backtest engine
     engine = BacktestEngine()
-    
+
     # set parameters
     engine.set_parameters(
         symbol="AAPL",
@@ -45,9 +49,9 @@ def main() -> None:
         end_date="2024-06-30",
         benchmark="SPY"
     )
-    
+
     # load data
-    engine.load_data()    
+    engine.load_data()
     # add strategy
     strategy = SimpleMAStrategy(fast_period=10, slow_period=30)
     engine.add_strategy(strategy)
@@ -61,7 +65,7 @@ def main() -> None:
     engine.show_chart(use_plotly=True)
     # save backtest results
     engine.save_backtest_results()
-    
+
     # print results
     print("Data:")
     print(pd.DataFrame(engine.data))
@@ -75,4 +79,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

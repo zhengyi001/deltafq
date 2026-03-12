@@ -3,6 +3,10 @@
 import os
 import sys
 
+# 设置代理
+os.environ['HTTP_PROXY'] = 'http://127.0.0.1:14076'
+os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:14076'
+
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
@@ -18,7 +22,7 @@ def main() -> None:
     fetcher = DataFetcher()
     indicators = TechnicalIndicators()
     generator = SignalGenerator()
-    engine = BacktestEngine() # initial_capital=1000000, commission=0.001
+    engine = BacktestEngine()  # initial_capital=1000000, commission=0.001
 
     price_chart = PriceChart()
     signal_chart = SignalChart()
@@ -26,12 +30,12 @@ def main() -> None:
 
     symbol = "AAPL"
     start_date = "2024-01-01"
-    end_date = "2024-06-30"
+    end_date = "2025-06-30"
     benchmark = "SPY"
 
     data = fetcher.fetch_data(symbol=symbol, start_date=start_date, end_date=end_date, clean=True)
     benchmark_data = fetcher.fetch_data(symbol=benchmark, start_date=start_date, end_date=end_date, clean=True)
-    
+
     boll = indicators.boll(data["Close"], period=10, std_dev=2, method="population")
     signals = generator.boll_signals(price=data["Close"], bands=boll, method="touch")
 
@@ -42,7 +46,7 @@ def main() -> None:
         strategy_name="BOLL",
     )
     print(trades_df)
-    
+
     print("Plotting Plotly charts...")
 
     data_dict = {symbol: data, benchmark: benchmark_data}
@@ -70,4 +74,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
